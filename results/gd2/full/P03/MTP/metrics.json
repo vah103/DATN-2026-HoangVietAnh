@@ -1,0 +1,22 @@
+{
+  "variant": "full",
+  "method": "MTP",
+  "frames": 500,
+  "gt_free": 64373,
+  "reachable_free": 64373,
+  "coverage_all": 0.9822907119444487,
+  "coverage_reachable": 0.9822907119444487,
+  "auc_all": 0.65627545710158,
+  "auc_reachable": 0.65627545710158,
+  "miou": 0.5728920154261394,
+  "last_prediction_tick": 475,
+  "distance_m": 144.73444185374865,
+  "terminal": "BUDGET_COMPLETE_PENDING_AUDIT",
+  "pose": "P03",
+  "execution_id": "GD2-full-P03-MTP-v3-COM1-20261202",
+  "t50": 140,
+  "t80": 275,
+  "t90": 367,
+  "t95": 449,
+  "t99": null
+}

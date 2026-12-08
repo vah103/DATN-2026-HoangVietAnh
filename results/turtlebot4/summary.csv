@@ -1,0 +1,4 @@
+method,duration_s,decisions,distance_m,area_800s_m2,mean_area_first_800s_m2,final_area_m2,termination
+MapEx,900,13,97.20,267.35,150.93,318.97,budget_exhausted
+MTP,802,12,71.38,283.08,164.89,285.29,collision_stop
+SET,900,15,83.67,339.20,190.39,358.26,budget_exhausted

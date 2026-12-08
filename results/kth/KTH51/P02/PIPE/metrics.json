@@ -1,0 +1,13 @@
+{
+  "map": "KTH51",
+  "position": "P02",
+  "method": "PIPE",
+  "coverage": 0.941739354458798,
+  "AUC": 0.7590227755082012,
+  "miou": 0.6669659152012697,
+  "frames": 1000,
+  "gt_free": 163026,
+  "nonmonotonic": 0,
+  "last_prediction_tick": 983,
+  "source": "/work/com1/PIPE_V10_PARALLEL_NEW_OUTPUT_ROOT/PIPE_KTH51_P02_T1000"
+}

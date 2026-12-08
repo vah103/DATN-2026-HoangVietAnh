@@ -1,0 +1,73 @@
+# Đồ án tốt nghiệp — Hoàng Việt Anh (2026)
+
+**Nghiên cứu hệ thống tự động khám phá trong nhà dựa trên lập kế hoạch đa mục tiêu và khai thác cấu trúc không gian**
+
+Ngành Kỹ thuật Robot — Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội.
+
+## Phạm vi bàn giao
+
+- MapEx: phương pháp nền.
+- MTP (Multi-Goal Tour Planning): lập kế hoạch hành trình đa mục tiêu.
+- SET (Structure-Informed Exploration Targeting): định hướng mục tiêu dựa trên cấu trúc không gian.
+- PIPE: phương pháp đối chứng trên KTH.
+
+Mỗi phương pháp có một triển khai chính thức. MTP và SET được đánh giá độc lập.
+
+## Bắt đầu nhanh
+
+1. [Cài đặt môi trường và checkpoint LaMa](docs/install.md).
+2. Chạy thử trên GĐ2 (từ thư mục gốc):
+
+```bash
+python -m simulation_2d.mapex_runner --map GD2 --output runs/mapex
+python -m simulation_2d.mtp_runner --map GD2 --output runs/mtp
+python -m simulation_2d.set_runner --map GD2 --output runs/set
+```
+
+Dùng `--map GD2_3DOORS` cho bản đồ mở ba cửa. PIPE chỉ dùng trên KTH, ví dụ `python -m simulation_2d.pipe_runner --map KTH49 --pose P00 --output runs/pipe`. Danh mục bản đồ và vị trí xuất phát nằm trong [maps/](maps/README.md).
+
+3. Xem số liệu và dựng biểu đồ mà không cần chạy lại khám phá:
+
+```bash
+python -m evaluation.summarize --output evaluation_output
+python -m evaluation.plot --output evaluation_figures
+```
+
+## Phạm vi tái lập
+
+Mã bàn giao là triển khai thống nhất của các phương pháp; dữ liệu kết quả là các lượt thực nghiệm đã thu thập cho luận văn, không mặc định tất cả được sinh ra từ mã hiện tại. Xem [nguồn và quy ước số liệu](results/README.md). Gazebo cần hệ ROS 2 Jazzy và TurtleBot4 thật cần hệ giám sát vật lý bên ngoài repository. Không sử dụng mô phỏng để điều khiển robot thật.
+
+## Cấu trúc
+
+| Thư mục | Nội dung |
+| --- | --- |
+| methods/ | Thuật toán lựa chọn mục tiêu |
+| common/ | Thành phần dùng chung |
+| simulation_2d/ | Mô phỏng 2D |
+| gazebo/ | [Môi phỏng GĐ2 ba cửa, ROS 2 và Nav2](gazebo/README.md) |
+| turtlebot4/ | [Tích hợp TurtleBot4 và giao diện hệ giám sát](turtlebot4/README.md) |
+| maps/ | Bản đồ GĐ2, KTH và danh mục vị trí xuất phát |
+| pretrained_models/ | Hướng dẫn chuẩn bị mô hình dự đoán |
+| evaluation/ | [Tính chỉ số, tổng hợp và vẽ biểu đồ](evaluation/README.md) |
+| results/ | [Dữ liệu thực nghiệm đã thu thập](results/README.md) |
+| tests/ | Kiểm thử đơn vị |
+| scripts/ | Chuẩn bị thư viện bên ngoài |
+| docs/ | Tài liệu cài đặt, sử dụng và tái lập |
+
+## Các phương pháp
+
+### MapEx
+
+Bộ đánh giá mục tiêu MapEx, thành phần dùng chung và điểm vào mô phỏng 2D. Xem [thiết lập MapEx](docs/mapex_setup.md) và [mã nguồn phương pháp](methods/mapex/README.md).
+
+### MTP
+
+Bộ lập hành trình đa mục tiêu và giao diện mô phỏng 2D. Xem [mã nguồn MTP](methods/mtp/README.md) và [hướng dẫn](docs/mtp_setup.md).
+
+### SET
+
+Bộ trích xuất cấu trúc, ứng viên cấu trúc, xếp hạng mục tiêu và giao diện mô phỏng 2D. Xem [mã nguồn SET](methods/set/README.md) và [hướng dẫn](docs/set_setup.md).
+
+### PIPE
+
+Phương pháp đối chứng dựa trên lợi ích thông tin dọc đường đi trên KTH. Xem [mã nguồn PIPE](methods/pipe/README.md) và [hướng dẫn](docs/pipe_setup.md).

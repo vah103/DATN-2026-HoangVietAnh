@@ -1,0 +1,22 @@
+{
+  "variant": "3doors",
+  "method": "MapEx",
+  "pose": "P03",
+  "frames": 326,
+  "gt_free": 64097,
+  "reachable_free": 28211,
+  "coverage_all": 0.4401298032669236,
+  "coverage_reachable": 1.0,
+  "auc_all": 0.3630095012247063,
+  "auc_reachable": 0.8247782779766759,
+  "miou": 0.49557107198929196,
+  "last_prediction_tick": 276,
+  "distance_m": 95.59016994374947,
+  "terminal": "EARLY_NO_FRONTIER_PENDING_AUDIT",
+  "t50": 66,
+  "t80": 170,
+  "t90": 269,
+  "t95": 273,
+  "t99": 311,
+  "execution_id": "GD2-3doors-P03-MapEx-COM1-20261201"
+}

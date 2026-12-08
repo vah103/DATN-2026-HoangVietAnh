@@ -1,0 +1,81 @@
+{
+  "GD2": {
+    "file": "GD2.npy",
+    "environment": "gd2",
+    "default_pose": "P03",
+    "poses": {
+      "P03": [
+        240,
+        271
+      ]
+    }
+  },
+  "GD2_3DOORS": {
+    "file": "GD2_3DOORS.npy",
+    "environment": "gd2",
+    "default_pose": "P03",
+    "poses": {
+      "P03": [
+        240,
+        271
+      ]
+    }
+  },
+  "KTH49": {
+    "file": "KTH49.npy",
+    "environment": "kth",
+    "default_pose": "P00",
+    "poses": {
+      "P00": [
+        15,
+        15
+      ],
+      "P01": [
+        13,
+        380
+      ],
+      "P02": [
+        302,
+        413
+      ]
+    }
+  },
+  "KTH50": {
+    "file": "KTH50.npy",
+    "environment": "kth",
+    "default_pose": "P00",
+    "poses": {
+      "P00": [
+        15,
+        15
+      ],
+      "P01": [
+        13,
+        380
+      ],
+      "P02": [
+        302,
+        413
+      ]
+    }
+  },
+  "KTH51": {
+    "file": "KTH51.npy",
+    "environment": "kth",
+    "default_pose": "P00",
+    "poses": {
+      "P00": [
+        11,
+        11
+      ],
+      "P01": [
+        11,
+        771
+      ],
+      "P02": [
+        127,
+        391
+      ]
+    }
+  }
+}

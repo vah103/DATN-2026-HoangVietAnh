@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+*.egg-info/
+
+# ROS 2 build outputs
+build/
+install/
+log/
+
+# Runtime outputs and large binary artifacts
+*.log
+*.bag
+*.db3
+*.mcap
+*.ckpt
+*.pth
+*.pt
+*.onnx
+*.mp4
+*.avi
+*.so
+*.nbc
+*.nbi
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vscode/
+.idea/
+.DS_Store
+
+# Local dependencies, downloaded checkpoints and generated experiments
+third_party/
+pretrained_models/weights/
+runs/
+evaluation_output/
+evaluation_figures/

@@ -1,0 +1,22 @@
+{
+  "map": "KTH49",
+  "position": "P02",
+  "method": "SET",
+  "coverage": 0.7217304138838903,
+  "AUC": 0.34238930930785866,
+  "miou": 0.48585157028925946,
+  "frames": 1000,
+  "gt_free": 414005,
+  "nonmonotonic": 0,
+  "last_prediction_tick": 993,
+  "source": "/work/com1/tour-site-research-runs/runtime/kth_set_v1_no_replan_9_com1_20261202/runs/KTH49/SET/P02",
+  "distance_m": 285.7964371904962,
+  "termination": "BUDGET_COMPLETE_PENDING_AUDIT",
+  "decisions": 21,
+  "early_replan_count": 0,
+  "T50": 870,
+  "T80": null,
+  "T90": null,
+  "T95": null,
+  "T99": null
+}

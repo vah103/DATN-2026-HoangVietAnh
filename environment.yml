@@ -1,0 +1,19 @@
+name: datn-exploration
+channels:
+  - pytorch
+  - defaults
+  - conda-forge
+dependencies:
+  - python=3.6.13
+  - pip=21.0.1
+  - setuptools=58.0.4
+  - wheel=0.37.0
+  - pytorch=1.10.2
+  - torchvision=0.11.3
+  - cpuonly
+  - numpy=1.19.5
+  - cython=0.29.24
+  - libgcc-ng
+  - libstdcxx-ng
+  - pip:
+      - -r requirements.txt

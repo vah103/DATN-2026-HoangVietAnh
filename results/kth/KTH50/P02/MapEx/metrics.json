@@ -1,0 +1,13 @@
+{
+  "map": "KTH50",
+  "position": "P02",
+  "method": "MapEx",
+  "coverage": "0.621429541332454",
+  "AUC": "0.397727823147726",
+  "miou": "0.4403468642453482",
+  "frames": "1000",
+  "gt_free": "412412",
+  "nonmonotonic": "0",
+  "last_prediction_tick": "954",
+  "source": "/work/com1/tour-site-research-runs/runtime/kth27_com1_20261130/runs/KTH50/MapEx/P02"
+}

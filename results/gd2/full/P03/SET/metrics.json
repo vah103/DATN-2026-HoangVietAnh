@@ -1,0 +1,22 @@
+{
+  "variant": "full",
+  "method": "SET",
+  "frames": 500,
+  "gt_free": 64373,
+  "reachable_free": 64373,
+  "coverage_all": 0.985956845261212,
+  "coverage_reachable": 0.985956845261212,
+  "auc_all": 0.6908547993724077,
+  "auc_reachable": 0.6908547993724077,
+  "miou": 0.5678136694150269,
+  "last_prediction_tick": 498,
+  "distance_m": 145.65116028074888,
+  "terminal": "BUDGET_COMPLETE_PENDING_AUDIT",
+  "pose": "P03",
+  "execution_id": "GD2-full-P03-SET-v3-COM1-20261202",
+  "t50": 140,
+  "t80": 239,
+  "t90": 279,
+  "t95": 450,
+  "t99": null
+}

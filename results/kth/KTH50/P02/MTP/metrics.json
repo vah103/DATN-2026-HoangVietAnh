@@ -1,0 +1,13 @@
+{
+  "map": "KTH50",
+  "position": "P02",
+  "method": "MTP",
+  "coverage": "0.6294942921156513",
+  "AUC": "0.4334963943823167",
+  "miou": "0.44319652220256406",
+  "frames": "1000",
+  "gt_free": "412412",
+  "nonmonotonic": "0",
+  "last_prediction_tick": "981",
+  "source": "/work/com1/mapex_kth49_50_18run_20261118/runs/KTH50/tour/P02_T1000"
+}

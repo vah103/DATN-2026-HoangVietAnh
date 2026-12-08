@@ -1,0 +1,22 @@
+{
+  "variant": "full",
+  "method": "MapEx",
+  "pose": "P03",
+  "frames": 500,
+  "gt_free": 64373,
+  "reachable_free": 64373,
+  "coverage_all": 0.9295046059683407,
+  "coverage_reachable": 0.9295046059683407,
+  "auc_all": 0.6049810013514982,
+  "auc_reachable": 0.6049810013514982,
+  "miou": 0.5655534057742042,
+  "last_prediction_tick": 470,
+  "distance_m": 144.81083505599867,
+  "terminal": "BUDGET_COMPLETE_PENDING_AUDIT",
+  "t50": 189,
+  "t80": 324,
+  "t90": 426,
+  "t95": null,
+  "t99": null,
+  "execution_id": "GD2-full-P03-MapEx-COM1-20261201"
+}

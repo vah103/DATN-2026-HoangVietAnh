@@ -1,0 +1,22 @@
+{
+  "variant": "3doors",
+  "method": "SET",
+  "frames": 368,
+  "gt_free": 64097,
+  "reachable_free": 28211,
+  "coverage_all": 0.4401298032669236,
+  "coverage_reachable": 1.0,
+  "auc_all": 0.37868555470614845,
+  "auc_reachable": 0.8603951650065575,
+  "miou": 0.4981404792246603,
+  "last_prediction_tick": 322,
+  "distance_m": 107.12066511224916,
+  "terminal": "EARLY_NO_FRONTIER_PENDING_AUDIT",
+  "pose": "P03",
+  "execution_id": "GD2-3doors-P03-SET-v3-COM1-20261202",
+  "t50": 57,
+  "t80": 135,
+  "t90": 162,
+  "t95": 174,
+  "t99": 195
+}
