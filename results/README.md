@@ -1,6 +1,6 @@
 # Kết quả thực nghiệm
 
-Thư mục lưu kết quả thực nghiệm sử dụng trong luận văn. Dữ liệu được trình bày theo môi trường và phương pháp. Kết quả lưu sẵn, đặc biệt một số lượt KTH, không mặc định được sinh ra từ mã bàn giao hiện tại. Thông tin đối chiếu từng lượt được lưu trong `run_index.json`.
+Thư mục tập hợp kết quả thực nghiệm sử dụng trong luận văn, được tổ chức theo môi trường và phương pháp. Một số lượt KTH sử dụng triển khai khác với mã nguồn hiện tại. Thông tin nguồn và định danh từng lượt được lưu trong `run_index.json`.
 
 | Nhóm | Số lượt | Nội dung |
 | --- | ---: | --- |

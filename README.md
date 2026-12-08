@@ -4,7 +4,9 @@
 
 Ngành Kỹ thuật Robot — Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội.
 
-## Phạm vi bàn giao
+## Giới thiệu
+
+Repository tập hợp mã nguồn các phương pháp khám phá trong nhà, môi trường mô phỏng, thành phần tích hợp robot và công cụ đánh giá thực nghiệm.
 
 - MapEx: phương pháp nền.
 - MTP (Multi-Goal Tour Planning): lập kế hoạch hành trình đa mục tiêu.
@@ -22,7 +24,7 @@ MTP và SET là hai phương pháp đề xuất được xây dựng và đánh 
 ## Bắt đầu nhanh
 
 1. [Cài đặt môi trường và checkpoint LaMa](docs/install.md).
-2. Chạy thử trên GĐ2 (từ thư mục gốc):
+2. Chạy mô phỏng trên GĐ2 (từ thư mục gốc):
 
 ```bash
 python -m simulation_2d.mapex_runner --map GD2 --output runs/mapex
@@ -46,9 +48,9 @@ python -m evaluation.plot --output evaluation_figures
 
 *Độ bao phủ trung bình trên các cấu hình KTH đã đánh giá.* Xem thêm [kết quả thực nghiệm](results/README.md).
 
-## Phạm vi tái lập
+## Môi trường sử dụng
 
-Mã bàn giao là triển khai thống nhất của các phương pháp; dữ liệu kết quả là các lượt thực nghiệm đã thu thập cho luận văn, không mặc định tất cả được sinh ra từ mã hiện tại. Xem [nguồn và quy ước số liệu](results/README.md). Gazebo cần hệ ROS 2 Jazzy và TurtleBot4 thật cần hệ giám sát vật lý bên ngoài repository. Không sử dụng mô phỏng để điều khiển robot thật.
+Mô phỏng 2D và công cụ đánh giá sử dụng Python. Gazebo sử dụng ROS 2 Jazzy; tích hợp TurtleBot4 sử dụng ROS 2 Humble và hệ giám sát an toàn vật lý riêng. Xem [hướng dẫn cài đặt](docs/install.md) và [nguồn dữ liệu thực nghiệm](results/README.md).
 
 ## Cấu trúc
 
@@ -65,7 +67,7 @@ Mã bàn giao là triển khai thống nhất của các phương pháp; dữ li
 | results/ | [Dữ liệu thực nghiệm đã thu thập](results/README.md) |
 | tests/ | Kiểm thử đơn vị |
 | scripts/ | Chuẩn bị thư viện bên ngoài |
-| docs/ | Tài liệu cài đặt, sử dụng và tái lập |
+| docs/ | Tài liệu cài đặt và sử dụng |
 
 ## Các phương pháp
 
