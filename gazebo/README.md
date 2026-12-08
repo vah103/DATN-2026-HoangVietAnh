@@ -1,6 +1,10 @@
 # Gazebo — GĐ2 ba cửa
 
-TurtleBot4 trong world GĐ2 mở ba cửa, xuất phát P03: x=14,3 m, y=-7,8 m, yaw=0. ROS 2 Jazzy, Gazebo Harmonic, SLAM Toolbox, Nav2 MPPI và StoppedGoalChecker. LiDAR 12 m, 1080 tia, 360°, 10 Hz. Bản đồ SLAM 0,05 m/ô, lưới lập kế hoạch 0,1 m/ô. Vận tốc giới hạn 0,26 m/s và 1 rad/s; ngân sách 575,769 s mô phỏng (500 bước tương đương). Khởi tạo quan sát khi robot đứng yên.
+TurtleBot4 trong môi trường GĐ2 mở ba cửa, với vị trí xuất phát mặc định (x = 14,3 m, y = −7,8 m, yaw = 0). ROS 2 Jazzy, Gazebo Harmonic, SLAM Toolbox, Nav2 MPPI và StoppedGoalChecker. LiDAR 12 m, 1080 tia, 360°, 10 Hz. Bản đồ SLAM 0,05 m/ô, lưới lập kế hoạch 0,1 m/ô. Vận tốc giới hạn 0,26 m/s và 1 rad/s; ngân sách 575,769 s mô phỏng (500 bước tương đương). Khởi tạo quan sát khi robot đứng yên.
+
+![Bản đồ SLAM và quỹ đạo trong Gazebo](../docs/images/gazebo-trajectories.png)
+
+*Bản đồ SLAM và quỹ đạo tại mốc 250 của lượt có AUC cao nhất theo từng phương pháp trong thực nghiệm Gazebo.*
 
 ## Cấu trúc
 

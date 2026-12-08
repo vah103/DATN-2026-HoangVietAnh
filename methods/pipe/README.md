@@ -1,10 +1,10 @@
 # PIPE — Pathwise Information Gain with Map Predictions
 
-Phương pháp đối chứng trên KTH, tích hợp vào môi trường mô phỏng 2D dùng chung.
+Phương pháp đối chứng, tích hợp vào môi trường mô phỏng 2D dùng chung với GĐ2 và KTH.
 
-- Tìm đường A* bốn hướng đến từng tâm cụm biên.
+- Tìm đường A* bốn hướng đến từng tâm cụm biên hoặc điểm tiếp cận khả thi sau điều chỉnh trên GĐ2.
 - Lấy mẫu đường đi mỗi 3 ô (chỉ số 2, 5, 8, ...).
-- Dò tia xác suất từ các điểm lấy mẫu: 250 tia, tầm 20 m, ngưỡng tích lũy 0,8.
+- Dò tia xác suất từ các điểm lấy mẫu: 250 tia, tầm 12 m trên GĐ2 hoặc 20 m trên KTH, ngưỡng tích lũy 0,8.
 - Hợp nhất vùng quan sát dọc đường đi và tính tổng phương sai các ô chưa quan sát, mỗi ô chỉ tính một lần.
 - Chia lợi ích cho số điểm lấy mẫu (tối thiểu 1); chọn ứng viên theo điểm số giảm dần.
 - Đánh giá các đường đi độc lập bằng hai tiến trình CPU song song.

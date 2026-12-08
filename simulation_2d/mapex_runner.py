@@ -39,8 +39,8 @@ def reselect(centers, costs):
     return centers, costs, centers[np.argmin(costs)] if len(centers) else None
 
 def run(map_path, start_rc, output_dir, models_dir, environment, device="cpu", *, policy_factory=None, pathwise_scorer=None, max_steps=None):
-    if pathwise_scorer is not None and (environment != "kth" or policy_factory is not None):
-        raise ValueError("PIPE is a KTH-only comparison")
+    if pathwise_scorer is not None and policy_factory is not None:
+        raise ValueError("Select one exploration method")
     profile = PROFILES[environment]
     if max_steps is not None and not 1 <= max_steps <= profile["budget"]:
         raise ValueError("Invalid smoke-test step limit")
@@ -102,7 +102,29 @@ def run(map_path, start_rc, output_dir, models_dir, environment, device="cpu", *
                 status(mission, started, t, True, "MAPEX_NO_SELECTABLE_FRONTIER_NOT_GT")
                 return
             if pathwise_scorer is not None:
-                centers, costs, event = pathwise_scorer(raw, robot, grid, padded_obs, mean, var)
+                # Resolve the actual executable endpoint before scoring its path.
+                # GD2 uses the same feasibility adapter as the other methods.
+                candidates = raw
+                projections = []
+                if profile["project_goals"]:
+                    guard = CommonGoalFeasibility(mapper.obs_map, grid, robot, PPM,
+                                                 min_goal_distance_m=1, max_offset_m=1.2)
+                    unique = {}
+                    for q in raw:
+                        target, _, diag = guard.resolve(q)
+                        projections.append(diag)
+                        if target is not None:
+                            unique.setdefault(tuple(int(v) for v in target), target)
+                    candidates = np.asarray(list(unique.values()), dtype=np.int64).reshape(-1, 2)
+                # A* paths are in native grid coordinates, not LaMa's aligned frame.
+                h, w = mapper.obs_map.shape
+                mean_native = np.asarray(mean)[ph:ph+h, pw:pw+w]
+                var_native = var[ph:ph+h, pw:pw+w]
+                centers, costs, event = pathwise_scorer(
+                    candidates, robot, grid, mapper.obs_map, mean_native, var_native,
+                    ray_range=profile["range_m"]*PPM)
+                if profile["project_goals"]:
+                    event["goal_feasibility"] = projections
                 append_jsonl(str(output_dir / "pipe_decisions.jsonl"), dict(event, tick=int(t)))
                 if len(centers) == 0:
                     status(mission, started, t, True, "PIPE_NO_REACHABLE_FRONTIER_NOT_GT")
@@ -122,7 +144,7 @@ def run(map_path, start_rc, output_dir, models_dir, environment, device="cpu", *
                                              min_goal_distance_m=1, max_offset_m=1.2)
                 goal, _, path, event = guard.select_ranked(centers, costs)
                 append_jsonl(str(output_dir / "common_goal_feasibility.jsonl"),
-                             {"tick": int(t), "method": "MapEx", "event": event})
+                             {"tick": int(t), "method": method, "event": event})
                 if goal is None:
                     status(mission, started, t, False, "COMMON_GOAL_NO_FEASIBLE_FRONTIER")
                     return
@@ -168,10 +190,9 @@ def main(policy_factory=None, method_name="MapEx", pathwise_scorer=None):
     parser = argparse.ArgumentParser(description="Run %s in native 2D simulation" % method_name)
     maps_dir = Path(__file__).resolve().parents[1] / "maps"
     catalog = json.loads((maps_dir / "catalog.json").read_text())
-    available = [name for name, item in catalog.items()
-                 if pathwise_scorer is None or item["environment"] == "kth"]
+    available = list(catalog)
     parser.add_argument("--map", type=str.upper, choices=available,
-                        default="KTH49" if pathwise_scorer is not None else "GD2",
+                        default="GD2",
                         help="Map name from the maps directory")
     parser.add_argument("--pose", type=str.upper, help="Starting pose ID; defaults to the map's standard pose")
     parser.add_argument("--output", type=Path, required=True)

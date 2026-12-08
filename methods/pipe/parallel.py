@@ -9,7 +9,7 @@ import traceback
 import sys
 import numpy as np
 from .mapped_inputs import ReadOnlyNpyMaps
-from .planner import evaluate_candidate, assemble_result
+from .planner import evaluate_candidate, assemble_result, RAY_RANGE
 
 WORKERS = 2
 TIMEOUT_S = 300.0
@@ -17,10 +17,10 @@ _THREAD_KEYS = ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
                 "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMBA_NUM_THREADS")
 
 
-def _evaluate_batch(owner, tasks):
+def _evaluate_batch(owner, tasks, ray_range):
     obs, mean, var = owner.arrays
     unknown = obs == 0.5
-    return [(index, evaluate_candidate(center, path, obs, mean, var, unknown))
+    return [(index, evaluate_candidate(center, path, obs, mean, var, unknown, ray_range))
             for index, center, path in tasks]
 
 
@@ -36,13 +36,13 @@ def _worker(conn, cpu):
             msg = conn.recv()
             if msg is None:
                 break
-            job, filenames, tasks = msg
+            job, filenames, tasks, ray_range = msg
             started = time.process_time()
             rows = []
             if tasks:
                 owner = ReadOnlyNpyMaps(filenames)
                 try:
-                    rows = _evaluate_batch(owner, tasks)
+                    rows = _evaluate_batch(owner, tasks, ray_range)
                 finally:
                     owner.close()
             conn.send(("result", job, rows, time.process_time() - started))
@@ -158,16 +158,19 @@ class ParallelScorer:
         self.processes.clear()
         self.cpus.clear()
 
-    def __call__(self, frontiers, robot, planning_map, obs_map, mean_map, variance_map):
+    def __call__(self, frontiers, robot, planning_map, obs_map, mean_map, variance_map, *, ray_range=RAY_RANGE):
         import pyastar2d
         if self.closed:
             raise RuntimeError("PIPE scorer is closed")
+        if int(ray_range) != ray_range or ray_range <= 0:
+            raise ValueError("Invalid ray range in grid cells")
+        ray_range = int(ray_range)
         decision_started = time.perf_counter()
         obs = np.asarray(obs_map)
         mean = np.asarray(mean_map)
         var = (variance_map.detach().cpu().numpy()
                if hasattr(variance_map, "detach") else np.asarray(variance_map))
-        if obs.ndim != 2 or mean.shape != obs.shape or var.shape != obs.shape:
+        if obs.ndim != 2 or mean.shape != obs.shape or var.shape != obs.shape or planning_map.shape != obs.shape:
             raise ValueError("PIPE requires aligned 2D arrays")
         if not np.isfinite(mean).all() or not np.isfinite(var).all():
             raise ValueError("PIPE requires finite predictions")
@@ -198,7 +201,7 @@ class ParallelScorer:
                         files.append(str(path))
                     self.job += 1
                     for slot, conn in enumerate(self.connections):
-                        conn.send((self.job, files, tasks[slot::WORKERS]))
+                        conn.send((self.job, files, tasks[slot::WORKERS], ray_range))
                     replies = self._receive_all("result", self.job)
                 worker_cpu += sum(r[3] for r in replies)
                 rows = sorted([row for reply in replies for row in reply[2]],
@@ -211,6 +214,7 @@ class ParallelScorer:
                 [row[1] for row in rows], dropped, started, worker_cpu,
                 len(self.processes), min(len(tasks), WORKERS), astar_wall, astar_cpu,
                 time.process_time() - parent_started)
+            log["ray_range_cells"] = ray_range
             log["decision_wall_seconds"] = time.perf_counter() - decision_started
             log["decision_cpu_seconds"] = log["scoring_cpu_seconds"] + astar_cpu
             return centers, costs, log

@@ -2,6 +2,10 @@
 
 Tầng tích hợp sử dụng ROS 2 Humble, SLAM Toolbox, Nav2 DWB, bộ ba mô hình LaMa và các thuật toán chung trong methods/. Không sử dụng mã điều khiển Gazebo để điều khiển robot thật.
 
+<p align="center"><img src="../docs/images/turtlebot4.jpg" alt="Robot TurtleBot4 trong môi trường thực nghiệm GĐ2" width="420"></p>
+
+*Robot TurtleBot4 và môi trường thực nghiệm tại Giảng đường 2.*
+
 | Thông số | Giá trị |
 | --- | --- |
 | LiDAR | 12 m, 360° |

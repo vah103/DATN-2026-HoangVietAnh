@@ -1,4 +1,4 @@
-"""PIPE pathwise information gain for native 2D KTH exploration."""
+"""PIPE pathwise information gain for native 2D indoor exploration."""
 import time
 import numpy as np
 from shapely.geometry import Polygon, MultiPolygon, GeometryCollection
@@ -58,18 +58,18 @@ def _mask_from_geometry(geometry, shape) -> np.ndarray:
             cv2.fillPoly(mask, [hole], color=0)
     return mask.astype(bool)
 
-def _hit_points(mean_map, point):
+def _hit_points(mean_map, point, ray_range):
     rc = (int(point[0]), int(point[1]))
     if mean_map[rc] == 1:
         return np.empty((0, 2), dtype=np.int64)
-    _, hits, _ = get_free_points(mean_map, rc, RAY_RANGE, RAY_COUNT,
+    _, hits, _ = get_free_points(mean_map, rc, ray_range, RAY_COUNT,
                                  use_prob=True, hit_prob_thresh=HIT_THRESHOLD)
-    if np.all(hits == hits[0]):
+    if len(hits) == 0 or np.all(hits == hits[0]):
         return np.empty((0, 2), dtype=np.int64)
     return np.asarray(hits, dtype=np.int64)
 
 
-def evaluate_candidate(center, path, obs_map, mean_map, variance_map, unknown):
+def evaluate_candidate(center, path, obs_map, mean_map, variance_map, unknown, ray_range=RAY_RANGE):
     """Score one reachable frontier path."""
     full = np.asarray(path, dtype=np.int64)
     sampled = full[PATH_SAMPLE_INTERVAL - 1::PATH_SAMPLE_INTERVAL]
@@ -77,7 +77,7 @@ def evaluate_candidate(center, path, obs_map, mean_map, variance_map, unknown):
         visible = np.zeros(obs_map.shape, dtype=bool)
         status = "empty_sample"
     else:
-        endpoints = [_hit_points(mean_map, q) for q in sampled]
+        endpoints = [_hit_points(mean_map, q, ray_range) for q in sampled]
         visible = _mask_from_geometry(_geometry_from_endpoints(endpoints), obs_map.shape)
         status = "ok" if visible.any() else "empty_visibility"
     visible_unknown = visible & unknown

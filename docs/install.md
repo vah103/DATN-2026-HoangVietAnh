@@ -30,7 +30,7 @@ Xem [pretrained_models/README.md](../pretrained_models/README.md). Tải ba chec
 
 ```bash
 python -m unittest discover -s tests
-python -m simulation_2d.mapex_runner --map GD2 --pose P03 --max-steps 1 --output runs/smoke_mapex
+python -m simulation_2d.mapex_runner --map GD2 --max-steps 1 --output runs/smoke_mapex
 ```
 
 --max-steps chỉ giới hạn số bước chạy thử, không thay đổi ngân sách lập kế hoạch. Để chạy thực nghiệm đầy đủ, bỏ tham số này. Đầu ra phải là thư mục mới.
